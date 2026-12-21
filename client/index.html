@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusFind｜校園失物招領平台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>CampusFind｜校園失物招領平台</h1>
+        <p class="subtitle">快速發布拾獲與遺失資訊，依類別與地點找回校園失物</p>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="card form-card" aria-labelledby="form-heading">
+        <h2 id="form-heading">發布失物資訊</h2>
+        <form id="item-form" novalidate>
+          <div class="field">
+            <label for="itemName">物品名稱</label>
+            <input
+              id="itemName"
+              name="itemName"
+              type="text"
+              placeholder="例如：藍色保溫瓶、學生證"
+              maxlength="60"
+            />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="type">類別</label>
+              <select id="type" name="type">
+                <option value="拾獲招領">拾獲招領</option>
+                <option value="遺失協尋">遺失協尋</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dateFound">日期</label>
+              <input id="dateFound" name="dateFound" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="location">拾獲或遺失地點</label>
+            <input
+              id="location"
+              name="location"
+              type="text"
+              placeholder="例如：工程三館 201 教室"
+              maxlength="50"
+            />
+          </div>
+
+          <div class="field">
+            <label for="contact">聯絡方式</label>
+            <input
+              id="contact"
+              name="contact"
+              type="text"
+              placeholder="例如：LINE ID 或暫存櫃台位置"
+              maxlength="60"
+            />
+          </div>
+
+          <div id="form-error" class="alert error hidden" role="alert"></div>
+          <div id="form-success" class="alert success hidden" role="status"></div>
+
+          <button type="submit" id="submit-btn" class="btn-primary">
+            發布失物資訊
+          </button>
+        </form>
+      </section>
+
+      <section
+        id="item-list-section"
+        class="card list-card"
+        aria-labelledby="list-heading"
+      >
+        <div class="list-header">
+          <h2 id="list-heading">最新失物與招領</h2>
+          <span id="item-count" class="count-badge">共 0 筆</span>
+        </div>
+
+        <div class="filter-bar">
+          <select id="filter-type" aria-label="篩選類別">
+            <option value="">全部類別</option>
+            <option value="拾獲招領">拾獲招領</option>
+            <option value="遺失協尋">遺失協尋</option>
+          </select>
+          <input
+            id="filter-q"
+            type="search"
+            placeholder="搜尋物品名稱或地點..."
+            aria-label="搜尋物品名稱或地點"
+          />
+        </div>
+
+        <div id="item-list" class="item-list"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
